@@ -35,7 +35,7 @@ How each country is classified:
 
 Kenya's geoBoundaries counties are clipped to the country's Natural Earth outline (the union of its admin-1 units), which shares the map's country borders, so the alignment check below applies to them too.
 
-Every country, its tier, its region counts and the reason are listed in [governing-tier.md](governing-tier.md), generated from [`lib/data/governing-tiers.json`](../lib/data/governing-tiers.json). Palestine is kept as two regions (West Bank, Gaza Strip) although SNG-WOFI lists municipalities only; that is a policy choice for the maintainers.
+Every country, its tier, its region counts and the reason are listed in [governing-tier.md](governing-tier.md), generated from [`lib/data/governing-tiers.json`](../lib/data/governing-tiers.json). Palestine keeps two regions (West Bank, Gaza Strip) although SNG-WOFI lists municipalities only: a maintainer decision, so the two territories the map draws stay distinguishable.
 
 ## Processing
 

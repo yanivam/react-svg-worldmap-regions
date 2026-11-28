@@ -136,7 +136,7 @@ Governing tier: 109 countries, 2133 regions. All: 175 countries, 4139 regions.
 | Pakistan | PK | 8 | 8 | Natural Earth admin-1 | SNG-WOFI 2020: 4 regional, 0 intermediate, 12369 municipal governments |
 | Poland | PL | 16 | 16 | Natural Earth admin-1 | SNG-WOFI 2020: 16 regional, 380 intermediate, 2477 municipal governments |
 | Puerto Rico | PR | 0 | 1 | No regions | Not in SNG-WOFI; classified from national sources |
-| Palestine | PS | 2 | 2 | Natural Earth admin-1 | policy question left to the maintainer: SNG-WOFI lists municipalities only; the West Bank and Gaza are kept as before. SNG-WOFI 2020: 0 regional, 0 intermediate, 485 municipal governments |
+| Palestine | PS | 2 | 2 | Natural Earth admin-1 | the West Bank and Gaza Strip are kept as two regions (maintainer decision, 2026-11-28), although SNG-WOFI lists municipalities only. SNG-WOFI 2020: 0 regional, 0 intermediate, 485 municipal governments |
 | Portugal | PT | 2 | 20 | Natural Earth, self-governing units only | the Azores and Madeira; mainland districts are administrative. SNG-WOFI 2020: 2 regional, 0 intermediate, 308 municipal governments |
 | Paraguay | PY | 18 | 18 | Natural Earth admin-1 | SNG-WOFI 2020: 17 regional, 0 intermediate, 261 municipal governments |
 | Qatar | QA | 0 | 7 | No regions | Not in SNG-WOFI; classified from national sources |

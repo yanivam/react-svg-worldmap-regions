@@ -688,8 +688,7 @@
     },
     "PS": {
       "tier": "keep",
-      "policy": true,
-      "note": "policy question left to the maintainer: SNG-WOFI lists municipalities only; the West Bank and Gaza are kept as before",
+      "note": "the West Bank and Gaza Strip are kept as two regions (maintainer decision, 2026-11-28), although SNG-WOFI lists municipalities only",
       "name": "Palestine",
       "source": "SNG-WOFI 2020: 0 regional, 0 intermediate, 485 municipal governments"
     },
