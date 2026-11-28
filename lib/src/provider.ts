@@ -158,7 +158,7 @@ export function createProviderFromStore(
         if (view) {
           const code = countryCode.toUpperCase();
           const last = lastKeys.get(code);
-          if (last && last.chunks == null)
+          if (last && last.chunks == null) {
             lastKeys.set(code, {
               key: last.key,
               chunks:
@@ -168,6 +168,7 @@ export function createProviderFromStore(
                   toBounds(view),
                 ) ?? "",
             });
+          }
         }
         if (!collection || collection.regions.length === 0)
           return createUnavailableDetailResult(countryCode);
