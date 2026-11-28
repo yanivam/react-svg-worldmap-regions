@@ -1,5 +1,5 @@
 {
-  "description": "Which countries get regions with tier 'governing' (the default): only levels of government between the country and its municipalities. keep: Natural Earth's admin-1 units are that tier. none: no such tier. group: dissolve Natural Earth units into the real tier. only: keep only the self-governing units. replace: Natural Earth is out of date; boundaries from geoBoundaries, clipped to the country's Natural Earth outline. See docs/map-data.md.",
+  "description": "Which countries get regions with tier 'governing' (the default): only levels of government between the country and its municipalities. keep: Natural Earth's admin-1 units are that tier. none: no such tier. group: dissolve Natural Earth units into the real tier. only: keep only the self-governing units. replace: Natural Earth is out of date; boundaries from a public-domain geoBoundaries file, clipped to the country's Natural Earth outline. See docs/map-data.md.",
   "sources": {
     "SNG-WOFI": "OECD and UCLG, World Observatory on Subnational Government Finance and Investment, dataset DSD_SNG_WOFI@DF_SNG_STRUCT, 2020 values, retrieved 2026-11-28 (https://www.sng-wofi.org/data/)"
   },
@@ -60,11 +60,10 @@
       "source": "SNG-WOFI 2020: 3 regional, 10 intermediate, 141 municipal governments"
     },
     "BD": {
-      "tier": "replace",
+      "tier": "none",
       "source": "SNG-WOFI 2020: 64 regional, 492 intermediate, 4894 municipal governments",
-      "note": "64 districts (zila parishads) from geoBoundaries; Natural Earth has the 7 administrative divisions",
-      "name": "Bangladesh",
-      "file": "BGD-ADM2"
+      "note": "governing tier: the 64 districts (zila parishads); Natural Earth has the administrative divisions; left without regions because the only current source (geoBoundaries) requires attribution and the package ships public-domain data only",
+      "name": "Bangladesh"
     },
     "BE": {
       "tier": "keep",
@@ -159,11 +158,10 @@
       "source": "SNG-WOFI 2020: 26 regional, 0 intermediate, 2148 municipal governments"
     },
     "CI": {
-      "tier": "replace",
+      "tier": "none",
       "source": "SNG-WOFI 2020: 31 regional, 0 intermediate, 201 municipal governments",
-      "note": "the regions (2016) from geoBoundaries; Natural Earth has the old regions",
-      "name": "Côted'Ivoire",
-      "file": "CIV-ADM2"
+      "note": "governing tier: the regions (since 2011); Natural Earth has the old regions; left without regions because the only current source (geoBoundaries) requires attribution and the package ships public-domain data only",
+      "name": "Côted'Ivoire"
     },
     "CL": {
       "tier": "keep",
@@ -636,11 +634,10 @@
       "source": "SNG-WOFI 2020: 11 regional, 0 intermediate, 356 municipal governments"
     },
     "NP": {
-      "tier": "replace",
+      "tier": "none",
       "source": "SNG-WOFI 2020: 7 regional, 0 intermediate, 753 municipal governments",
-      "note": "7 provinces (since 2015) from geoBoundaries; Natural Earth has the old zones",
-      "name": "Nepal",
-      "file": "NPL-ADM1"
+      "note": "governing tier: the 7 provinces (since 2015); Natural Earth has the old zones; left without regions because the only current source (geoBoundaries) requires attribution and the package ships public-domain data only",
+      "name": "Nepal"
     },
     "NZ": {
       "tier": "keep",
@@ -783,11 +780,10 @@
       "source": "SNG-WOFI 2020: 0 regional, 0 intermediate, 22 municipal governments"
     },
     "SN": {
-      "tier": "replace",
+      "tier": "none",
       "source": "SNG-WOFI 2020: 43 regional, 0 intermediate, 557 municipal governments",
-      "note": "45 departments (elected councils since 2013) from geoBoundaries; Natural Earth has the regions",
-      "name": "Senegal",
-      "file": "SEN-ADM2"
+      "note": "governing tier: the 45 departments (elected councils since 2013); Natural Earth has the regions; left without regions because the only current source (geoBoundaries) requires attribution and the package ships public-domain data only",
+      "name": "Senegal"
     },
     "SO": {
       "tier": "keep",

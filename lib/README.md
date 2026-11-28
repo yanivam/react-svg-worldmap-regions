@@ -5,8 +5,8 @@ States, provinces and other regions for [react-svg-worldmap](https://github.com/
 - **Optional.** `react-svg-worldmap` works the same with or without this package. Nothing changes until you pass the provider to a map.
 - **Loads only what is needed.** The data comes in three levels of detail. Below zoom 8 the map loads one small file per country in view; above it, only the chunks (about 48 kB each) of the part in view, in more detail from zoom 24. Each file is its own chunk in your bundler, downloads the first time it is needed (or while the browser is idle, one zoom step before it is needed), and is decoded once. Zooming into Europe at 4x loads 0.8 MB instead of 4.1 MB with a single level.
 - **Local data.** No map service and no network requests other than your own app's chunks.
-- **Regions that govern.** By default, only regions with their own government between the country and its municipalities: 2,282 regions in 113 countries, such as US states, Italian regions or Kenyan counties. Countries without such a level, such as Israel or Ireland, have none. `tier: "all"` gives every first-level division instead: 4,139 regions in 175 countries. See [Tiers](#tiers).
-- **Open data**, mostly public domain (Natural Earth), detailed enough for zoom 64x. The package is 6.0 MB (17.4 MB unpacked, 795 files); an app downloads only the files for what its users look at.
+- **Regions that govern.** By default, only regions with their own government between the country and its municipalities: 2,133 regions in 109 countries, such as US states, Italian regions or Kenyan counties. Countries without such a level, such as Israel or Ireland, have none. `tier: "all"` gives every first-level division instead: 4,139 regions in 175 countries. See [Tiers](#tiers).
+- **Public-domain data** (Natural Earth, and geoBoundaries for Kenya), detailed enough for zoom 64x. The package is 5.8 MB (16.6 MB unpacked, 772 files); an app downloads only the files for what its users look at.
 
 ## Install
 
@@ -66,7 +66,7 @@ Region ids are ISO 3166-2 codes (`US-CA`, `UA-43`) where the source has one, els
 
 Natural Earth's admin-1 layer, the usual source of "states and provinces", has the first level of division of every country, whether or not anyone governs it: Israel's districts are statistical, Kenya's provinces were abolished in 2013, and England's admin-1 units are its 152 local councils. So the package has two tiers:
 
-- `"governing"` (default): only a level of government between the country and its municipalities, as counted by the OECD–UCLG [World Observatory on Subnational Government Finance and Investment](https://www.sng-wofi.org/data/) (SNG-WOFI) and, for the 45 countries it does not cover, national sources. Italy has its 20 regions (not its 110 provinces), the United Kingdom has Scotland, Wales and Northern Ireland, Portugal has the Azores and Madeira, and Israel, Ireland and 60 other countries have no regions.
+- `"governing"` (default): only a level of government between the country and its municipalities, as counted by the OECD–UCLG [World Observatory on Subnational Government Finance and Investment](https://www.sng-wofi.org/data/) (SNG-WOFI) and, for the 45 countries it does not cover, national sources. Italy has its 20 regions (not its 110 provinces), the United Kingdom has Scotland, Wales and Northern Ireland, Portugal has the Azores and Madeira, and Israel, Ireland and 64 other countries have no regions, including Nepal, Bangladesh, Côte d'Ivoire and Senegal, whose current governing tier is not available as public-domain data.
 - `"all"`: every Natural Earth admin-1 unit.
 
 ```tsx
@@ -79,11 +79,11 @@ const regions = createRegionsDetailProvider({ tier: "all" });
 
 | Source | Used for | License |
 | --- | --- | --- |
-| [Natural Earth 1:10m Admin 1](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/) v5.1.2 | All regions, except the five countries below | Public domain |
-| [geoBoundaries](https://www.geoboundaries.org/) (Runfola et al. 2020) | The governing tier of Kenya, Nepal, Bangladesh, Côte d'Ivoire and Senegal, whose Natural Earth divisions were replaced | Public domain (Kenya), CC BY 3.0 IGO (Nepal, Bangladesh, Senegal), CC BY 4.0 (Côte d'Ivoire) |
+| [Natural Earth 1:10m Admin 1](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/) v5.1.2 | All regions, except Kenya's governing tier | Public domain |
+| [geoBoundaries](https://www.geoboundaries.org/) (Runfola et al. 2020), from RCMRD | Kenya's 47 counties (Natural Earth has the 8 provinces they replaced) | Public domain |
 | [SNG-WOFI](https://www.sng-wofi.org/data/) (OECD and UCLG), 2020 | Which countries have a governing tier (nothing from it is shipped) | Reference only |
 
-If your app shows the regions of the five geoBoundaries countries, credit geoBoundaries and the country's source, as given in that country's `RegionCollection.sourceSummary` and in [docs/map-data.md](docs/map-data.md#sources).
+All of it is public domain; no attribution is required. See [docs/map-data.md](docs/map-data.md#sources).
 
 The regions follow react-svg-worldmap's [map data policy](https://github.com/yanivam/react-svg-worldmap/blob/main/docs/map-data-policy.md); see [docs/map-data.md](docs/map-data.md) for how this package applies it. In short:
 
@@ -97,7 +97,7 @@ The map is a thematic visualization, not a legal boundary reference.
 
 ```bash
 yarn install
-yarn build:data     # regenerate lib/src/regions (downloads 41 MB from Natural Earth and 65 MB from geoBoundaries once)
+yarn build:data     # regenerate lib/src/regions (downloads 41 MB from Natural Earth and 8 MB from geoBoundaries once)
 yarn test
 yarn build
 yarn start:website  # the example, at http://localhost:5173
@@ -107,4 +107,4 @@ The generated files in `lib/src/regions/`, `lib/src/loaders.ts` and `docs/govern
 
 ## License
 
-MIT for the code. The map data is public domain (Natural Earth), except the regions of Nepal, Bangladesh, Senegal (CC BY 3.0 IGO) and Côte d'Ivoire (CC BY 4.0) from geoBoundaries; see [Map data](#map-data).
+MIT. The map data is public domain (Natural Earth, geoBoundaries for Kenya); see [Map data](#map-data).

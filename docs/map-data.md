@@ -6,23 +6,13 @@ This package follows react-svg-worldmap's [map data policy](https://github.com/y
 
 | Source | Used for | License |
 | --- | --- | --- |
-| [Natural Earth 1:10m Admin 1 – States, Provinces](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), v5.1.2 | The shapes and names of all regions, except the five countries below | Public domain |
-| [geoBoundaries](https://www.geoboundaries.org/) gbOpen ([Runfola et al. 2020](https://doi.org/10.1371/journal.pone.0231866)), snapshot `1c423398` | The governing tier of Kenya, Nepal, Bangladesh, Côte d'Ivoire and Senegal, where Natural Earth has divisions that were replaced | Per country, below |
+| [Natural Earth 1:10m Admin 1 – States, Provinces](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), v5.1.2 | The shapes and names of all regions, except Kenya's governing tier | Public domain |
+| [geoBoundaries](https://www.geoboundaries.org/) gbOpen ([Runfola et al. 2020](https://doi.org/10.1371/journal.pone.0231866)), snapshot `1c423398`, file `KEN-ADM1` (sources: RCMRD GeoPortal, Africa GeoPortal) | Kenya's 47 counties (since 2013); Natural Earth has the 8 provinces they replaced | Public domain |
 | [OECD–UCLG World Observatory on Subnational Government Finance and Investment](https://www.sng-wofi.org/data/) (SNG-WOFI), 2020 values | Deciding which countries have a governing tier and what it is (no data from it is shipped) | Reference only |
 
-The generator (`lib/scripts/build-regions.mjs`) downloads the Natural Earth GeoJSON from the `v5.1.2` tag of [nvkelso/natural-earth-vector](https://github.com/nvkelso/natural-earth-vector) and the geoBoundaries files from the pinned snapshot, and checks the SHA-256 of each before use. The pins and hashes are in the script and in [`lib/data/geoboundaries.json`](../lib/data/geoboundaries.json).
+The generator (`lib/scripts/build-regions.mjs`) downloads the Natural Earth GeoJSON from the `v5.1.2` tag of [nvkelso/natural-earth-vector](https://github.com/nvkelso/natural-earth-vector) and the geoBoundaries file from the pinned snapshot, and checks the SHA-256 of each before use. The pins and hashes are in the script and in [`lib/data/geoboundaries.json`](../lib/data/geoboundaries.json).
 
-geoBoundaries files, and the attribution their licenses require:
-
-| Country | File | License | Attribution |
-| --- | --- | --- | --- |
-| Kenya | `KEN-ADM1` | Public domain | geoBoundaries (Runfola et al. 2020); RCMRD GeoPortal, Africa GeoPortal |
-| Nepal | `NPL-ADM1` | [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/) | geoBoundaries (Runfola et al. 2020); Survey Department of Nepal |
-| Bangladesh | `BGD-ADM2` | [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/) | geoBoundaries (Runfola et al. 2020); Bangladesh Bureau of Statistics (BBS), OCHA ROAP |
-| Côte d'Ivoire | `CIV-ADM2` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | geoBoundaries (Runfola et al. 2020); World Bank |
-| Senegal | `SEN-ADM2` | [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/) | geoBoundaries (Runfola et al. 2020); Government of Senegal, OCHA ROWCA |
-
-Each of these countries' `RegionCollection` carries its source in `sourceSummary` and `sourceUrl`. Apps that show these countries' regions should show that attribution. The rest of the data is public domain and needs none.
+All shipped data is public domain: no attribution is required. The package uses only public-domain sources; where a country's current governing tier is available only under a license that requires attribution, the country has no governing-tier regions (see [Tiers](#tiers)). Kenya's `RegionCollection` still names its source in `sourceSummary` and `sourceUrl`.
 
 Natural Earth marks its admin-1 layer as beta, and some region names and divisions are out of date. With `tier: "all"` they are shown as Natural Earth has them. Region names are English names.
 
@@ -32,7 +22,7 @@ A country's "regions" mean different things in different countries. Natural Eart
 
 So the package has two tiers:
 
-- **`governing` (the default).** Only a level of government between the country and its municipalities: states, provinces, regions or counties that have their own elected government, such as US states, German Länder, Italian regions or Kenyan counties. Countries without one (Israel, Ireland, Afghanistan and 59 others) have no regions. 113 countries, 2,282 regions.
+- **`governing` (the default).** Only a level of government between the country and its municipalities: states, provinces, regions or counties that have their own elected government, such as US states, German Länder, Italian regions or Kenyan counties. Countries without one (Israel, Ireland, Afghanistan and 63 others) have no regions. 109 countries, 2,133 regions.
 - **`all`.** Every Natural Earth admin-1 unit, as in earlier builds: 175 countries, 4,139 regions.
 
 Pass `tier: "all"` to `createRegionsDetailProvider`, `loadRegionCollection` or `preloadRegions`, and to `hasRegions` to ask about it.
@@ -41,9 +31,9 @@ How each country is classified:
 
 1. **SNG-WOFI first.** It counts each country's regional, intermediate and municipal governments. A country with regional (or, when there are none, intermediate) governments has a governing tier; a country with municipalities only has none. It covers 130 of the 175 countries that have regions.
 2. **National sources for the rest.** For the other 45 that SNG-WOFI does not cover, the tier comes from the country's constitution and laws on local government.
-3. **Then the shapes.** When Natural Earth's units are that tier, they are kept as they are (92 countries). When they are smaller units of it, they are merged into it (11: Italy's 110 provinces into its 20 regions, the United Kingdom into Scotland, Wales and Northern Ireland, Norway's old counties into the 15 in force since 2024, and others). When only some units govern themselves, only those are kept (5: Georgia keeps Abkhazia, Adjara and Tbilisi; Portugal the Azores and Madeira). When Natural Earth has divisions that were replaced, the tier comes from geoBoundaries (5, above). The rest have no regions (62).
+3. **Then the shapes.** When Natural Earth's units are that tier, they are kept as they are (92 countries). When they are smaller units of it, they are merged into it (11: Italy's 110 provinces into its 20 regions, the United Kingdom into Scotland, Wales and Northern Ireland, Norway's old counties into the 15 in force since 2024, and others). When only some units govern themselves, only those are kept (5: Georgia keeps Abkhazia, Adjara and Tbilisi; Portugal the Azores and Madeira). When Natural Earth has divisions that were replaced, the tier comes from a public-domain source: geoBoundaries for Kenya (1). Nepal, Bangladesh, Côte d'Ivoire and Senegal have a governing tier that Natural Earth does not have, and no public-domain source for it was found (the current boundaries, from OCHA through geoBoundaries, are CC BY 3.0 IGO or CC BY 4.0), so they have no regions in this tier; `tier: "all"` still shows Natural Earth's units. The rest have no regions (62, plus those 4).
 
-geoBoundaries regions are clipped to the country's Natural Earth outline (the union of its admin-1 units), which shares the map's country borders, so the alignment check below applies to them too.
+Kenya's geoBoundaries counties are clipped to the country's Natural Earth outline (the union of its admin-1 units), which shares the map's country borders, so the alignment check below applies to them too.
 
 Every country, its tier, its region counts and the reason are listed in [governing-tier.md](governing-tier.md), generated from [`lib/data/governing-tiers.json`](../lib/data/governing-tiers.json). Palestine is kept as two regions (West Bank, Gaza Strip) although SNG-WOFI lists municipalities only; that is a policy choice for the maintainers.
 
@@ -76,6 +66,6 @@ Countries and territories that react-svg-worldmap does not draw (Andorra, Liecht
 
 ## Updating the data
 
-Change the pinned version and SHA-256 in `lib/scripts/build-regions.mjs` (Natural Earth) or `lib/data/geoboundaries.json` (geoBoundaries), run `yarn build:data`, review the printed lists and the diff of `lib/src/loaders.ts` and `docs/governing-tier.md`, and record any new recognition-sensitive case above.
+Change the pinned version and SHA-256 in `lib/scripts/build-regions.mjs` (Natural Earth) or `lib/data/geoboundaries.json` (geoBoundaries; public-domain files only), run `yarn build:data`, review the printed lists and the diff of `lib/src/loaders.ts` and `docs/governing-tier.md`, and record any new recognition-sensitive case above.
 
 When a country's governing tier changes (a reform, new SNG-WOFI data), change its entry in `lib/data/governing-tiers.json`, with the source of the change, and run `yarn build:data`. The build fails if a country the map draws has no entry.

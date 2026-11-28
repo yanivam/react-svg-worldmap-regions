@@ -4,7 +4,7 @@
 
 Which regions each country has with `tier: "governing"` (the default) and with `tier: "all"`. See [map-data.md](map-data.md#tiers) for the rules and the sources.
 
-Governing tier: 113 countries, 2282 regions. All: 175 countries, 4139 regions.
+Governing tier: 109 countries, 2133 regions. All: 175 countries, 4139 regions.
 
 | Country | Code | Governing | All | Governing tier from | Notes and source |
 | --- | --- | --: | --: | --- | --- |
@@ -18,7 +18,7 @@ Governing tier: 113 countries, 2282 regions. All: 175 countries, 4139 regions.
 | Australia | AU | 12 | 12 | Natural Earth admin-1 | SNG-WOFI 2020: 8 regional, 0 intermediate, 537 municipal governments |
 | Azerbaijan | AZ | 1 | 78 | Natural Earth, regrouped | only the Nakhchivan Autonomous Republic has its own government. SNG-WOFI 2020: 1 regional, 0 intermediate, 1606 municipal governments |
 | Bosnia and Herzegovina | BA | 2 | 18 | Natural Earth, regrouped | regrouped into the two entities (the Federation and Republika Srpska). SNG-WOFI 2020: 3 regional, 10 intermediate, 141 municipal governments |
-| Bangladesh | BD | 64 | 7 | geoBoundaries | 64 districts (zila parishads) from geoBoundaries; Natural Earth has the 7 administrative divisions. geoBoundaries (Runfola et al. 2020); Bangladesh Bureau of Statistics (BBS), OCHA ROAP, CC BY 3.0 IGO. SNG-WOFI 2020: 64 regional, 492 intermediate, 4894 municipal governments |
+| Bangladesh | BD | 0 | 7 | No regions | governing tier: the 64 districts (zila parishads); Natural Earth has the administrative divisions; left without regions because the only current source (geoBoundaries) requires attribution and the package ships public-domain data only. SNG-WOFI 2020: 64 regional, 492 intermediate, 4894 municipal governments |
 | Belgium | BE | 11 | 11 | Natural Earth admin-1 | SNG-WOFI 2020: 6 regional, 10 intermediate, 581 municipal governments |
 | Burkina Faso | BF | 13 | 45 | Natural Earth, regrouped | 45 provinces regrouped into the 13 regions. SNG-WOFI 2020: 13 regional, 0 intermediate, 351 municipal governments |
 | Bulgaria | BG | 0 | 28 | No regions | SNG-WOFI 2020: 0 regional, 0 intermediate, 265 municipal governments |
@@ -37,7 +37,7 @@ Governing tier: 113 countries, 2282 regions. All: 175 countries, 4139 regions.
 | Central African Republic | CF | 0 | 17 | No regions | Not in SNG-WOFI; classified from national sources |
 | Republic of the Congo | CG | 12 | 12 | Natural Earth admin-1 | Not in SNG-WOFI; classified from national sources |
 | Switzerland | CH | 26 | 26 | Natural Earth admin-1 | SNG-WOFI 2020: 26 regional, 0 intermediate, 2148 municipal governments |
-| Côted'Ivoire | CI | 33 | 19 | geoBoundaries | the regions (2016) from geoBoundaries; Natural Earth has the old regions. geoBoundaries (Runfola et al. 2020); World Bank, CC BY 4.0. SNG-WOFI 2020: 31 regional, 0 intermediate, 201 municipal governments |
+| Côted'Ivoire | CI | 0 | 19 | No regions | governing tier: the regions (since 2011); Natural Earth has the old regions; left without regions because the only current source (geoBoundaries) requires attribution and the package ships public-domain data only. SNG-WOFI 2020: 31 regional, 0 intermediate, 201 municipal governments |
 | Chile | CL | 16 | 16 | Natural Earth admin-1 | SNG-WOFI 2020: 16 regional, 0 intermediate, 345 municipal governments |
 | Cameroon | CM | 10 | 10 | Natural Earth admin-1 | SNG-WOFI 2020: 10 regional, 14 intermediate, 360 municipal governments |
 | China | CN | 34 | 34 | Natural Earth admin-1 | SNG-WOFI 2020: 31 regional, 333 intermediate, 2844 municipal governments |
@@ -126,7 +126,7 @@ Governing tier: 113 countries, 2282 regions. All: 175 countries, 4139 regions.
 | Nicaragua | NI | 2 | 17 | Natural Earth, self-governing units only | the two Caribbean Coast autonomous regions; departments are administrative. SNG-WOFI 2020: 2 regional, 0 intermediate, 153 municipal governments |
 | Netherlands | NL | 16 | 16 | Natural Earth admin-1 | SNG-WOFI 2020: 12 regional, 0 intermediate, 352 municipal governments |
 | Norway | NO | 15 | 21 | Natural Earth, regrouped | pre-2020 counties regrouped into the 15 counties in force since 2024 (Akershus and Buskerud borders approximate); Svalbard and Bouvet Island left out. SNG-WOFI 2020: 11 regional, 0 intermediate, 356 municipal governments |
-| Nepal | NP | 7 | 14 | geoBoundaries | 7 provinces (since 2015) from geoBoundaries; Natural Earth has the old zones. geoBoundaries (Runfola et al. 2020); Survey Department of Nepal, CC BY 3.0 IGO. SNG-WOFI 2020: 7 regional, 0 intermediate, 753 municipal governments |
+| Nepal | NP | 0 | 14 | No regions | governing tier: the 7 provinces (since 2015); Natural Earth has the old zones; left without regions because the only current source (geoBoundaries) requires attribution and the package ships public-domain data only. SNG-WOFI 2020: 7 regional, 0 intermediate, 753 municipal governments |
 | New Zealand | NZ | 23 | 23 | Natural Earth admin-1 | SNG-WOFI 2020: 11 regional, 0 intermediate, 67 municipal governments |
 | Oman | OM | 0 | 11 | No regions | Not in SNG-WOFI; classified from national sources |
 | Panama | PA | 0 | 12 | No regions | SNG-WOFI 2020: 0 regional, 0 intermediate, 81 municipal governments |
@@ -151,7 +151,7 @@ Governing tier: 113 countries, 2282 regions. All: 175 countries, 4139 regions.
 | Slovenia | SI | 0 | 193 | No regions | SNG-WOFI 2020: 0 regional, 0 intermediate, 212 municipal governments |
 | Slovakia | SK | 8 | 8 | Natural Earth admin-1 | SNG-WOFI 2020: 8 regional, 0 intermediate, 2890 municipal governments |
 | Sierra Leone | SL | 0 | 4 | No regions | SNG-WOFI 2020: 0 regional, 0 intermediate, 22 municipal governments |
-| Senegal | SN | 45 | 14 | geoBoundaries | 45 departments (elected councils since 2013) from geoBoundaries; Natural Earth has the regions. geoBoundaries (Runfola et al. 2020); Government of Senegal, OCHA ROWCA, CC BY 3.0 IGO. SNG-WOFI 2020: 43 regional, 0 intermediate, 557 municipal governments |
+| Senegal | SN | 0 | 14 | No regions | governing tier: the 45 departments (elected councils since 2013); Natural Earth has the regions; left without regions because the only current source (geoBoundaries) requires attribution and the package ships public-domain data only. SNG-WOFI 2020: 43 regional, 0 intermediate, 557 municipal governments |
 | Somalia | SO | 13 | 13 | Natural Earth admin-1 | SNG-WOFI 2020: 18 regional, 0 intermediate, 98 municipal governments |
 | Somaliland | SOM | 0 | 1 | No regions | Not in SNG-WOFI; classified from national sources |
 | Suriname | SR | 0 | 10 | No regions | Not in SNG-WOFI; classified from national sources |
