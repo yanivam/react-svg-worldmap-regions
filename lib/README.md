@@ -62,6 +62,8 @@ Short names are letters only, never digits.
 
 Region ids are ISO 3166-2 codes (`US-CA`, `UA-43`) where the source has one, else Natural Earth's own `adm1_code`, or the country code and the name (`IT-ABRUZZO`) for merged regions without one. Each region path carries `data-region-id`, `data-region-name` and `data-country-code`.
 
+Regions are visual context: their borders and labels are hidden from assistive technology, like the map's other decorative layers. When the regions matter to your users, list them in your own UI as well; `loadRegionCollection(code, { level: 0 })` gives every region's `name` and `shortName`.
+
 ## Tiers
 
 Natural Earth's admin-1 layer, the usual source of "states and provinces", has the first level of division of every country, whether or not anyone governs it: Israel's districts are statistical, Kenya's provinces were abolished in 2013, and England's admin-1 units are its 152 local councils. So the package has two tiers:
