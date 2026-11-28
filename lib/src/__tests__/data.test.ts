@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { geoContains } from "d3-geo";
 import { describe, expect, it } from "vitest";
 import { regions as mapCountries } from "react-svg-worldmap";
 import {
@@ -53,6 +54,31 @@ describe("generated region data", () => {
       false,
     );
   });
+
+  // Simferopol, Sevastopol, Kerch and Yalta: in Crimea's and Sevastopol's
+  // shapes, at every level and in both tiers, and in no Russian region.
+  it.each([0, 1, 2] as const)(
+    "draws Crimea inside Ukraine at level %i",
+    async (level) => {
+      const cities: Array<[string, [number, number]]> = [
+        ["UA-43", [34.1, 44.95]],
+        ["UA-40", [33.52, 44.6]],
+        ["UA-43", [36.47, 45.36]],
+        ["UA-43", [34.16, 44.5]],
+      ];
+      for (const tier of ["governing", "all"] as const) {
+        const ukraine = await loadRegionCollection("UA", { level, tier });
+        const russia = await loadRegionCollection("RU", { level, tier });
+        for (const [id, city] of cities) {
+          const region = ukraine!.regions.find((r) => r.id === id);
+          expect(geoContains(region!.geometry, city)).toBe(true);
+          expect(
+            russia!.regions.some((r) => geoContains(r.geometry, city)),
+          ).toBe(false);
+        }
+      }
+    },
+  );
 
   it.each([
     ["governing", regionCountryCodes, regionCountries],

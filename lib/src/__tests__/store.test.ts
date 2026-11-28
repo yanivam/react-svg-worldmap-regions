@@ -215,7 +215,12 @@ describe("createProviderFromStore", () => {
     expect(result.collection?.regions.map((region) => region.id)).toEqual([
       "FJ-1",
     ]);
-    expect(provider.viewKey("FJ", view(30, [-1, -1, 2, 2]))).toBe("2:0");
+    // Same chunks: the key stays, so the map does not ask again.
+    expect(provider.viewKey("FJ", view(30, [-1, -1, 2, 2]))).toBe(
+      "2~-1,-1,0,0",
+    );
+    // Other chunks: a new key.
+    expect(provider.viewKey("FJ", view(30, [170, -1, 175, 2]))).toBe("2:");
     expect(calls).toEqual(["FJ", "FJ-2-0"]);
   });
 

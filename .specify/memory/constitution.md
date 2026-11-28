@@ -1,10 +1,11 @@
 <!--
 Sync Impact Report
-Version change: none -> 1.0.0 (adopted from react-svg-worldmap constitution 1.1.0)
+Version change: 1.0.0 -> 1.1.0 (adopts react-svg-worldmap constitution 1.2.0)
 Modified principles:
-- II. Political and Geopolitical Neutrality: region alignment check and docs/map-data.md
-- IV. Accessible, Lightweight React Library: optional add-on, lazy per-country data
-- V. Release Integrity and Compatibility: peer range across majors, generated data check
+- I. Open Source Stewardship: shipped map data is public domain only (maintainer decision 2026-11-28)
+- II. Political and Geopolitical Neutrality: regions default to the governing tier; each country's tier and its source are recorded
+- adopted 1.2.0 adds the core size budget and the recorded Antarctica exception (core only; this package's default output is unchanged by it)
+Previous: none -> 1.0.0 (2026-11-27, adopted react-svg-worldmap 1.1.0): region alignment check, lazy per-country data, peer range across majors, generated data check
 Added sections: none
 Removed sections: none
 Templates requiring updates: none (this repository has no Spec Kit templates)
@@ -13,7 +14,7 @@ Follow-up TODOs: None
 
 # react-svg-worldmap-regions Constitution
 
-This package is the optional regions (admin-1) companion of `react-svg-worldmap`. It adopts the `react-svg-worldmap` constitution, version 1.1.0, with the adjustments below; where the two differ, the stricter rule applies.
+This package is the optional regions (admin-1) companion of `react-svg-worldmap`. It adopts the `react-svg-worldmap` constitution, version 1.2.0, with the adjustments below; where the two differ, the stricter rule applies.
 
 ## Core Principles
 
@@ -21,11 +22,15 @@ This package is the optional regions (admin-1) companion of `react-svg-worldmap`
 
 `react-svg-worldmap-regions` MUST remain usable, inspectable, and maintainable as an open-source package. Public APIs, generated package contents, documentation, examples, and release notes MUST make user-visible behavior clear enough for external contributors and downstream consumers to review without private context. Contributions MUST preserve the MIT-licensed project model and MUST not add dependencies, generated assets, or licensing terms that make the package harder to redistribute under the published license.
 
+Map data shipped in the package MUST be in the public domain, so that using it needs no attribution. Where a country's current boundaries exist only under a license with conditions (such as CC BY), the package leaves that country without regions in the affected tier rather than ship them (maintainer decision, 2026-11-28).
+
 Rationale: This project is a public npm package. Users need transparent source, repeatable builds, and contribution paths that do not depend on maintainer-only knowledge.
 
 ### II. Political and Geopolitical Neutrality
 
 Map data, country names, region handling, and documentation MUST avoid implying legal, diplomatic, or sovereignty endorsement. Changes that affect countries, territories, borders, names, codes, disputed areas, or recognition-sensitive cases MUST follow `react-svg-worldmap`'s `docs/map-data-policy.md`, MUST keep every region inside the country that `react-svg-worldmap` draws it in (checked by the data generator), and MUST record recognition-sensitive cases in `docs/map-data.md`. The default map MUST be described as a small-scale thematic visualization, not as an authoritative boundary reference.
+
+By default the package shows only regions that govern (a level of government between the country and its municipalities); `tier: "all"` shows every first-level division. Each country's tier and the source for it MUST be recorded in `lib/data/governing-tiers.json`, and `docs/governing-tier.md` is generated from it.
 
 Rationale: A world map component can unintentionally make political claims. Neutrality requires documented sources, reviewable overrides, and careful language whenever geopolitical content changes.
 
@@ -75,4 +80,4 @@ Versioning follows semantic versioning for governance:
 
 Compliance review is required during specification, planning, implementation, and release validation. A change that cannot satisfy a principle MUST document the violation, rejected alternatives, mitigation plan, and maintainer approval before implementation proceeds.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-27 | **Last Amended**: 2026-11-27
+**Version**: 1.1.0 | **Ratified**: 2026-11-27 | **Last Amended**: 2026-11-28

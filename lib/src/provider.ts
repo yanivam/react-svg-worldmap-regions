@@ -77,8 +77,10 @@ export function createProviderFromStore(
     return store.has(code);
   }
 
-  // Each country, level and view is prefetched once.
+  // Each country, level and view is prefetched once. The set is cleared
+  // when it grows large, so a long session does not keep every key.
   const prefetched = new Set<string>();
+  const maxPrefetched = 500;
   function prefetchNextLevel(countryCode: ISOCode, view: RegionsView): void {
     const level = levelForScale(view.scale);
     const next = levelForScale(view.scale * 2);
@@ -88,6 +90,7 @@ export function createProviderFromStore(
       .map((value) => (typeof value === "number" ? value.toFixed(1) : value))
       .join("|");
     if (prefetched.has(key)) return;
+    if (prefetched.size >= maxPrefetched) prefetched.clear();
     prefetched.add(key);
     if (west > east) {
       // Across the antimeridian: the whole view.
@@ -108,17 +111,34 @@ export function createProviderFromStore(
     scheduleIdle(() => store.prefetch(countryCode, next, middle));
   }
 
+  // The key last returned for each country, and the chunks it stands for
+  // once known. While the chunks in view stay the same, the key does too,
+  // so the map does not ask again (with a loading and a ready status) when
+  // a key made before the country's level-0 file loaded is replaced.
+  const lastKeys = new Map<string, { key: string; chunks?: string }>();
+
   return {
     supports,
+    // Its only side effect is to schedule an idle-time prefetch, once per
+    // country, level and view.
     viewKey(countryCode, view) {
       prefetchNextLevel(countryCode, view);
+      const code = countryCode.toUpperCase();
       const level = levelForScale(view.scale);
       const bounds = toBounds(view);
-      const key = store.viewKey(countryCode, level, bounds);
-      if (key != null) return key;
-      const size = gridSize[level as 1 | 2];
-      const cell = (value: number) => Math.floor(value / size);
-      return `${level}~${cell(bounds[0])},${cell(bounds[1])},${cell(bounds[2])},${cell(bounds[3])}`;
+      const chunks = store.viewKey(code, level, bounds);
+      const last = lastKeys.get(code);
+      if (chunks != null && last?.chunks === chunks) return last.key;
+      let key = chunks;
+      if (key == null) {
+        const size = gridSize[level as 1 | 2];
+        const cell = (value: number) => Math.floor(value / size);
+        key = `${level}~${cell(bounds[0])},${cell(bounds[1])},${cell(
+          bounds[2],
+        )},${cell(bounds[3])}`;
+      }
+      lastKeys.set(code, { key, ...(chunks != null ? { chunks } : {}) });
+      return key;
     },
     async loadRegions(countryCode, view) {
       if (!supports(countryCode)) {
@@ -133,6 +153,22 @@ export function createProviderFromStore(
         const collection = await (view
           ? store.load(countryCode, levelForScale(view.scale), toBounds(view))
           : store.load(countryCode, 1));
+        // A key made before the level-0 file loaded now stands for the
+        // chunks just loaded.
+        if (view) {
+          const code = countryCode.toUpperCase();
+          const last = lastKeys.get(code);
+          if (last && last.chunks == null)
+            lastKeys.set(code, {
+              key: last.key,
+              chunks:
+                store.viewKey(
+                  code,
+                  levelForScale(view.scale),
+                  toBounds(view),
+                ) ?? "",
+            });
+        }
         if (!collection || collection.regions.length === 0)
           return createUnavailableDetailResult(countryCode);
         return createReadyDetailResult(collection);
