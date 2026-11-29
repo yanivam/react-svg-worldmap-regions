@@ -40,6 +40,12 @@ export default function App() {
 
 Regions appear at zoom level 4 and above, for the countries in view. Change that with `zoom={{ regionDetailMinScale: 3 }}`. With react-svg-worldmap 3.0.0, add `theme="atlasLight"` for pale water inside the globe and dotted region borders, and `zoom={{ maxScale: 64, showRegionLabels: true }}` to zoom deeper and name the regions: the long name where it fits, the short one (MA for Massachusetts) where it does not. `regionLabelFormat: "long"` or `"short"` picks one.
 
+With react-svg-worldmap 3.0.1 or later, `preset="v3"` sets all of that in one prop (Equal Earth, `atlasLight`, a responsive size, `detailLevel="regions"` and zoom up to 64x with country, region and water names):
+
+```tsx
+<WorldMap data={data} preset="v3" detailProvider={regions} />
+```
+
 ## API
 
 | Export | Description |
