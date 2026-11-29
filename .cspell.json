@@ -1,0 +1,26 @@
+{
+  "version": "0.2",
+  "gitignoreRoot": ".",
+  "useGitignore": true,
+  "dictionaries": ["typescript", "project-words"],
+  "dictionaryDefinitions": [
+    {
+      "name": "project-words",
+      "path": "./project-words.txt",
+      "noSuggest": true
+    }
+  ],
+  "ignorePaths": [
+    "package.json",
+    "yarn.lock",
+    "project-words.txt",
+    "lib/src/regions",
+    "lib/data",
+    "docs/governing-tier.md",
+    "lib/src/loaders.ts",
+    "website/src/countryData.ts",
+    ".specify",
+    ".github",
+    ".cache"
+  ]
+}

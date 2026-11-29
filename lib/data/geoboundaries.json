@@ -1,0 +1,12 @@
+{
+  "description": "Public-domain geoBoundaries gbOpen files for the countries whose governing tier Natural Earth does not have (see governing-tiers.json, tier \"replace\"). Downloaded into ../.cache/geoboundaries/ and checked against these SHA-256 hashes. Snapshot 1c423398 (built 2026-11-02).",
+  "snapshot": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen",
+  "files": {
+    "KEN-ADM1": {
+      "path": "KEN/ADM1/geoBoundaries-KEN-ADM1.geojson",
+      "sha256": "5daff5ae86c21c1b1ade354d03e33941cb248e67f460c5d74aaa4290a4bc6112",
+      "license": "Public Domain",
+      "attribution": "geoBoundaries (Runfola et al. 2020); RCMRD GeoPortal, Africa GeoPortal"
+    }
+  }
+}
