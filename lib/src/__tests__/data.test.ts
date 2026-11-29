@@ -112,6 +112,8 @@ describe("generated region data", () => {
         for (const name of shortNames) expect(name).toMatch(/^[A-Za-z]+$/);
       }
     },
+    // Loads every file of the tier: slow with coverage on CI.
+    60_000,
   );
 
   it("uses ISO 3166-2 ids for the United States", async () => {
