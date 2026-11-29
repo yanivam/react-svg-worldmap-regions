@@ -23,7 +23,7 @@ A country's "regions" mean different things in different countries. Natural Eart
 So the package has two tiers:
 
 - **`governing` (the default).** Only a level of government between the country and its municipalities: states, provinces, regions or counties that have their own elected government, such as US states, German Länder, Italian regions or Kenyan counties. Countries without one (Israel, Ireland, Afghanistan and 63 others) have no regions. 109 countries, 2,133 regions.
-- **`all`.** Every Natural Earth admin-1 unit, as in earlier builds: 175 countries, 4,139 regions.
+- **`all`.** Every Natural Earth admin-1 unit: 175 countries, 4,139 regions.
 
 Pass `tier: "all"` to `createRegionsDetailProvider`, `loadRegionCollection` or `preloadRegions`, and to `hasRegions` to ask about it.
 

@@ -38,7 +38,7 @@ export default function App() {
 }
 ```
 
-Regions appear at zoom level 4 and above, for the countries in view. Change that with `zoom={{ regionDetailMinScale: 3 }}`. With react-svg-worldmap 3.0.0, add `theme="atlasLight"` for pale water inside the globe and fine solid region borders, and `zoom={{ maxScale: 64, showRegionLabels: true }}` to zoom deeper and name the regions: the long name where it fits, the short one (MA for Massachusetts) where it does not. `regionLabelFormat: "long"` or `"short"` picks one.
+Regions appear at zoom level 4 and above, for the countries in view. Change that with `zoom={{ regionDetailMinScale: 3 }}`. With react-svg-worldmap 3.0.0, add `theme="atlasLight"` for pale water inside the globe and dotted region borders, and `zoom={{ maxScale: 64, showRegionLabels: true }}` to zoom deeper and name the regions: the long name where it fits, the short one (MA for Massachusetts) where it does not. `regionLabelFormat: "long"` or `"short"` picks one.
 
 ## API
 
@@ -50,7 +50,8 @@ Regions appear at zoom level 4 and above, for the countries in view. Change that
 | `hasRegions(countryCode, tier?)` | Whether the package has regions for a country in a tier (default `"governing"`). Loads nothing. |
 | `regionCountryCodes`, `regionCountries` | The countries with governing-tier regions, and each one's name, region count and source. Load nothing. |
 | `allRegionCountryCodes`, `allRegionCountries` | The same for `tier: "all"`. |
-| `sourceSummary`, `sourceUrl` | Attribution text and link for the Natural Earth data. Each `RegionCollection` has its own, for the countries from geoBoundaries. |
+| `sourceSummary`, `sourceUrl` | Source text and link for the Natural Earth data (public domain; no attribution required). Each `RegionCollection` names its own source: Kenya's governing-tier counties name geoBoundaries. |
+| Types | `RegionTier`, `LoadRegionsOptions`, `Bounds`, `DetailLevel`, `RegionCountryInfo`, `RegionsDetailProvider`, `RegionsDetailProviderOptions`, `RegionsView`. |
 
 Every region has a `name` and a `shortName`, worked out when the data is built (the package only reads them). Short names are unique within a country and never just a number:
 

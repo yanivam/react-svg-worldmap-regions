@@ -17,7 +17,7 @@ export type {
   RegionsDetailProviderOptions,
   RegionsView,
 } from "./provider.js";
-export type { DetailLevel, RegionCountryInfo } from "./store.js";
+export type { Bounds, DetailLevel, RegionCountryInfo } from "./store.js";
 export { sourceSummary, sourceUrl } from "./store.js";
 
 /**
